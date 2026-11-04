@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+    <LinearLayout android:id="@+id/appBar" style="@style/AppBarLayout"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/AppToolbar"
+            android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/scroll"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:fillViewport="true" android:clipToPadding="false" android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingLeft="18dp" android:paddingRight="18dp"
+            android:paddingTop="8dp" android:paddingBottom="28dp">
+
+            <TextView android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/banner_bg" android:padding="14dp" android:layout_marginBottom="4dp"
+                android:textColor="@color/bannerText" android:textSize="14sp" android:lineSpacingExtra="2dp"
+                android:visibility="gone" />
+
+            <TextView android:id="@+id/empty" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="28dp" android:gravity="center"
+                android:textSize="15sp" android:textColor="@color/textSecondary" android:lineSpacingExtra="5dp" android:visibility="gone" />
+
+            <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp" android:layout_marginTop="4dp">
+                    <LinearLayout android:id="@+id/rangeBar" android:layout_width="match_parent" android:layout_height="36dp"
+                        android:orientation="horizontal" android:background="@drawable/segment_bg" android:padding="3dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="14dp">
+                        <include android:id="@+id/tileNow" layout="@layout/item_stat" />
+                        <include android:id="@+id/tileMax" layout="@layout/item_stat" />
+                        <include android:id="@+id/tileMin" layout="@layout/item_stat" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/counts" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:gravity="center" android:textSize="12sp"
+                        android:textColor="@color/textSecondary" />
+                    <com.youjia.chakan.TrendChartView android:id="@+id/chart" android:layout_width="match_parent"
+                        android:layout_height="248dp" android:layout_marginTop="6dp" />
+                    <TextView style="@style/Caption" android:id="@+id/hint" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:gravity="center"
+                        android:text="按住图表左右拖动，查看每个调价窗口的详情" android:layout_marginTop="4dp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/detailTitle" style="@style/CardTitle" android:layout_width="0dp"
+                            android:layout_weight="1" android:layout_height="wrap_content" android:text="调价详情" />
+                        <TextView android:id="@+id/detailKind" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:paddingLeft="10dp" android:paddingRight="10dp" android:paddingTop="3dp" android:paddingBottom="3dp"
+                            android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:layout_marginTop="4dp" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:paddingLeft="4dp" android:paddingRight="4dp" android:textSize="12sp"
+                    android:textColor="@color/textTertiary" android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

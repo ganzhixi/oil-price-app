@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grok-like 清爽浅色：近白底、白卡片、墨色字、少量琥珀点缀 -->
+    <color name="appBar">#F7F7F8</color>
+    <color name="statusBar">#F7F7F8</color>
+    <color name="accent">#C47A1A</color>
+    <color name="bg">#F7F7F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surfaceVariant">#EEEEF0</color>
+    <color name="textPrimary">#111113</color>
+    <color name="textSecondary">#6B6B73</color>
+    <color name="textTertiary">#9A9AA3</color>
+    <color name="divider">#E6E6EA</color>
+    <color name="border">#E8E8EC</color>
+    <color name="up">#D14343</color>
+    <color name="upBg">#F8EDED</color>
+    <color name="down">#2F7D4A</color>
+    <color name="downBg">#EAF4EE</color>
+    <color name="stall">#8A8A93</color>
+    <color name="stallBg">#F0F0F3</color>
+    <color name="predict">#C47A1A</color>
+    <color name="bannerBg">#FFF8ED</color>
+    <color name="bannerStroke">#F0DFC2</color>
+    <color name="bannerText">#8A5A14</color>
+    <!-- 顶部摘要卡：与普通卡片同色，不再用青绿大块 -->
+    <color name="heroStart">#FFFFFF</color>
+    <color name="heroEnd">#FFFFFF</color>
+    <color name="onHero">#111113</color>
+    <color name="onHeroSecondary">#6B6B73</color>
+    <color name="heroChip">#EEEEF0</color>
+    <color name="forecastChip">#F5F0E8</color>
+    <color name="onForecastChip">#8A5A14</color>
+    <color name="chartLine">#1A1A1E</color>
+    <color name="chartFill">#1A1A1A1E</color>
+    <color name="chartGrid">#EEEEF0</color>
+    <color name="chartAxis">#9A9AA3</color>
+    <color name="chartSelBand">#0F1A1A1E</color>
+    <color name="bubbleBg">#111113</color>
+    <color name="bubbleText">#FFFFFF</color>
+    <color name="chipOn">#111113</color>
+    <color name="onChipOn">#FFFFFF</color>
+    <color name="toolbarIcon">#111113</color>
+</resources>

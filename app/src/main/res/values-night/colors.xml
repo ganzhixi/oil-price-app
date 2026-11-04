@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grok-like 深色：真黑底、软灰卡片、克制琥珀 -->
+    <color name="appBar">#0A0A0A</color>
+    <color name="statusBar">#0A0A0A</color>
+    <color name="accent">#E0A04A</color>
+    <color name="bg">#0A0A0A</color>
+    <color name="surface">#161618</color>
+    <color name="surfaceVariant">#222226</color>
+    <color name="textPrimary">#F2F2F4</color>
+    <color name="textSecondary">#A0A0A8</color>
+    <color name="textTertiary">#6E6E76</color>
+    <color name="divider">#2A2A2E</color>
+    <color name="border">#2C2C30</color>
+    <color name="up">#F07178</color>
+    <color name="upBg">#2A1A1C</color>
+    <color name="down">#6BCB8B</color>
+    <color name="downBg">#17241C</color>
+    <color name="stall">#8A8A93</color>
+    <color name="stallBg">#222226</color>
+    <color name="predict">#E0A04A</color>
+    <color name="bannerBg">#221A10</color>
+    <color name="bannerStroke">#3A2E1A</color>
+    <color name="bannerText">#E0A04A</color>
+    <color name="heroStart">#161618</color>
+    <color name="heroEnd">#161618</color>
+    <color name="onHero">#F2F2F4</color>
+    <color name="onHeroSecondary">#A0A0A8</color>
+    <color name="heroChip">#222226</color>
+    <color name="forecastChip">#2A2218</color>
+    <color name="onForecastChip">#E0A04A</color>
+    <color name="chartLine">#E8E8EC</color>
+    <color name="chartFill">#28E8E8EC</color>
+    <color name="chartGrid">#222226</color>
+    <color name="chartAxis">#6E6E76</color>
+    <color name="chartSelBand">#14E8E8EC</color>
+    <color name="bubbleBg">#F2F2F4</color>
+    <color name="bubbleText">#0A0A0A</color>
+    <color name="chipOn">#F2F2F4</color>
+    <color name="onChipOn">#0A0A0A</color>
+    <color name="toolbarIcon">#F2F2F4</color>
+</resources>

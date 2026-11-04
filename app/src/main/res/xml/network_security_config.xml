@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 默认仅 HTTPS；以下数据源在 HTTPS 失败时允许回退到 HTTP -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">eastmoney.com</domain>
+        <domain includeSubdomains="true">autohome.com.cn</domain>
+        <domain includeSubdomains="true">315i.com</domain>
+        <domain includeSubdomains="true">sci99.com</domain>
+    </domain-config>
+</network-security-config>

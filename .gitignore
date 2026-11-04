@@ -1,0 +1,50 @@
+# Android / Kotlin / Gradle
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local SDK path (sdk.dir and other machine-specific paths)
+local.properties
+**/local.properties
+
+# Checked-out SDK trees and path files — never commit an SDK
+android-sdk/
+**/android-sdk/
+.android/
+sdk.dir
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.navigation/
+*.hprof
+
+# Signing material (release keys stay offline; see keystore/README.txt)
+*.jks
+*.keystore
+keystore.properties
+**/keystore.properties
+
+# Native / Kotlin build caches
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# Generated
+bin/
+gen/
+out/
+*.dex
+*.class
+*.log
+
+# Other build artifacts. Release APKs under dist/ are the install packages
+# and must stay in the repo (build/ already covers Gradle output APKs).
+*.aar
+*.ap_
+*.aab
+*.apk
+!dist/*.apk
