@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- v1.5：清爽主题；工具栏自适应浅/深，配合 SystemBars insets -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
@@ -7,87 +6,107 @@
     <LinearLayout android:id="@+id/appBar" style="@style/AppBarLayout"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
         <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" style="@style/AppToolbar"
-            android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
+            android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+            app:contentInsetStart="20dp">
+            <TextView android:id="@+id/province" android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:drawableRight="@drawable/ic_expand" android:drawablePadding="4dp"
+                android:paddingRight="8dp" android:fontFamily="sans-serif-medium" android:textSize="22sp"
+                android:textColor="@color/textPrimary" android:singleLine="true"
+                android:background="?attr/selectableItemBackground" />
+        </androidx.appcompat.widget.Toolbar>
     </LinearLayout>
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:fillViewport="true" android:clipToPadding="false" android:overScrollMode="never">
+            android:fillViewport="true" android:clipToPadding="false" android:overScrollMode="never"
+            android:scrollbars="none">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:paddingLeft="18dp" android:paddingRight="18dp"
-                android:paddingTop="8dp" android:paddingBottom="28dp">
+                android:orientation="vertical" android:paddingTop="2dp" android:paddingBottom="10dp">
 
                 <TextView android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:background="@drawable/banner_bg" android:padding="14dp" android:layout_marginBottom="12dp"
-                    android:textColor="@color/bannerText" android:textSize="14sp" android:lineSpacingExtra="2dp"
+                    android:layout_marginLeft="14dp" android:layout_marginRight="14dp" android:layout_marginBottom="12dp"
+                    android:background="@drawable/banner_bg" android:padding="13dp"
+                    android:textColor="@color/textPrimary" android:textSize="14sp" android:lineSpacingExtra="3dp"
                     android:visibility="gone" />
 
-                <!-- 摘要卡：省份 + 下次窗口（白卡片，不再用青绿大块） -->
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:background="@drawable/hero_bg"
-                    android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="16dp" android:paddingBottom="18dp">
-                    <LinearLayout android:id="@+id/provincePicker" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:background="?attr/selectableItemBackground">
-                        <Spinner android:id="@+id/spinner" android:layout_width="wrap_content" android:layout_height="40dp"
-                            android:background="@null" android:popupBackground="@drawable/popup_bg"
-                            android:dropDownVerticalOffset="40dp" android:padding="0dp" />
-                    </LinearLayout>
-                    <TextView android:id="@+id/heroSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp" android:textSize="13sp" android:textColor="@color/onHeroSecondary" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp" android:text="下次调价窗口"
-                        android:textSize="12sp" android:textColor="@color/textTertiary" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="4dp">
-                        <TextView android:id="@+id/heroWindow" android:layout_width="0dp" android:layout_weight="1"
-                            android:layout_height="wrap_content" android:textSize="26sp" android:textStyle="bold"
-                            android:fontFamily="sans-serif-medium" android:textColor="@color/onHero" android:maxLines="1"
-                            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="17sp" app:autoSizeMaxTextSize="26sp" />
-                        <TextView android:id="@+id/heroCountdown" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:layout_marginLeft="8dp" android:background="@drawable/hero_chip"
-                            android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="5dp" android:paddingBottom="5dp"
-                            android:textSize="12sp" android:textColor="@color/textPrimary" android:visibility="gone" />
-                    </LinearLayout>
-                    <TextView android:id="@+id/heroForecast" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp" android:background="@drawable/forecast_chip"
-                        android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="6dp" android:paddingBottom="6dp"
-                        android:textSize="13sp" android:textColor="@color/onForecastChip" android:visibility="gone" />
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingLeft="20dp" android:paddingRight="20dp">
+                    <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/textPrimary" />
+                    <TextView android:id="@+id/updated" style="@style/Caption" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:baselineAligned="true"
+                    android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="4dp">
+                    <TextView android:id="@+id/price" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed-medium" android:includeFontPadding="false"
+                        android:letterSpacing="-0.02" android:textSize="80sp" android:textColor="@color/textPrimary" />
+                    <TextView android:id="@+id/unit" style="@style/Caption" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="元/升" />
                 </LinearLayout>
 
-                <!-- 今日油价 -->
-                <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:paddingTop="18dp" android:paddingBottom="8dp">
+                <FrameLayout android:id="@+id/chartArea" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+                    <com.youjia.chakan.HomeChartView android:id="@+id/homeChart" android:layout_width="match_parent"
+                        android:layout_height="132dp" android:clickable="true" android:focusable="true"
+                        android:contentDescription="油价走势，左右拖动查看历史，点按打开走势页" />
+                    <TextView android:id="@+id/chartAction" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="top|right" android:paddingLeft="12dp" android:paddingRight="20dp"
+                        android:paddingTop="4dp" android:paddingBottom="14dp" android:textSize="12sp" />
+                </FrameLayout>
+                <TextView android:id="@+id/chartEmpty" style="@style/Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:paddingLeft="20dp" android:paddingRight="20dp"
+                    android:paddingTop="10dp" android:paddingBottom="10dp" android:visibility="gone" />
+
+                <LinearLayout android:id="@+id/grades" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="8dp"
+                    android:layout_marginLeft="14dp" android:layout_marginRight="14dp" />
+
+                <LinearLayout android:id="@+id/windowCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_marginTop="14dp"
+                    android:layout_marginLeft="14dp" android:layout_marginRight="14dp" android:paddingLeft="16dp"
+                    android:paddingRight="16dp" android:paddingTop="14dp" android:paddingBottom="14dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingLeft="20dp" android:paddingRight="20dp">
-                        <TextView android:id="@+id/title" style="@style/CardTitle" android:layout_width="0dp" android:layout_weight="1"
-                            android:layout_height="wrap_content" />
-                        <TextView style="@style/Caption" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="单位：元/升" />
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/windowDate" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:fontFamily="sans-serif-medium"
+                            android:textSize="15sp" android:textColor="@color/textPrimary" />
+                        <TextView android:id="@+id/windowCountdown" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginLeft="8dp"
+                            android:fontFamily="sans-serif-medium" android:textSize="15sp" android:textColor="@color/textPrimary" />
                     </LinearLayout>
-                    <LinearLayout android:id="@+id/priceRows" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp" android:orientation="vertical"
-                        android:divider="@drawable/row_divider" android:showDividers="middle" />
-                    <TextView android:id="@+id/stallNote" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="6dp" android:paddingBottom="14dp"
-                        android:textSize="12sp" android:textColor="@color/textTertiary" android:visibility="gone" />
+                    <LinearLayout android:id="@+id/ticks" android:layout_width="match_parent" android:layout_height="5dp"
+                        android:layout_marginTop="11dp" android:orientation="horizontal" />
+                    <TextView android:id="@+id/windowWorkday" style="@style/Caption" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+                    <TextView android:id="@+id/forecastTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" android:fontFamily="sans-serif-medium" android:textSize="24sp" />
+                    <TextView android:id="@+id/forecastEffect" style="@style/Caption" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+                    <TextView android:id="@+id/forecastAgencies" style="@style/Caption" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp" />
                 </LinearLayout>
 
-                <!-- 调价信息 -->
-                <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="20dp">
-                    <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="调价信息" android:layout_marginBottom="2dp" />
-                    <include android:id="@+id/rowLast" layout="@layout/item_info" />
-                    <include android:id="@+id/rowNational" layout="@layout/item_info" />
-                    <include android:id="@+id/rowWindow" layout="@layout/item_info" />
-                    <include android:id="@+id/rowForecast" layout="@layout/item_info" />
+                <LinearLayout android:id="@+id/recentArea" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="4dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView style="@style/CardTitle" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:text="最近调价" />
+                        <TextView android:id="@+id/openTrend" style="@style/Caption" android:layout_width="wrap_content"
+                            android:layout_height="match_parent" android:minHeight="44dp" android:gravity="center_vertical"
+                            android:paddingLeft="16dp" android:text="查看走势" android:background="?attr/selectableItemBackground" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/recentRows" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:divider="@drawable/divider" android:showDividers="middle" />
                 </LinearLayout>
 
                 <TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp" android:paddingLeft="4dp" android:paddingRight="4dp" android:textSize="12sp"
-                    android:textColor="@color/textTertiary" android:lineSpacingExtra="4dp" />
+                    android:layout_marginTop="6dp" android:paddingLeft="20dp" android:paddingRight="20dp" android:textSize="12sp"
+                    android:textColor="@color/textSecondary" android:lineSpacingExtra="4dp" />
             </LinearLayout>
         </ScrollView>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

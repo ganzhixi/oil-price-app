@@ -18,8 +18,8 @@ object TrendText {
         PointKind.PREDICTED -> "预计"; PointKind.FLAT -> if (p.change == null) "首条记录" else "持平"
     }
 
-    /** 执行日 → “2026年9月24日24时（9月25日起执行）” */
-    fun adjustDate(p: TrendPoint) = "${ymd(p.day - 1)}24时（${md(p.day)}起执行）"
+    /** 执行日 → “2026年9月24日24时”，下一行“9月25日起执行” */
+    fun adjustDate(p: TrendPoint) = "${ymd(p.day - 1)}24时\n${md(p.day)}起执行"
     fun windowDate(p: TrendPoint) = "${ymd(p.day - 1)}24时"
 
     fun price(p: TrendPoint) = "${f2(p.price)} 元/升"

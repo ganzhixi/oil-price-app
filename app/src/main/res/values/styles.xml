@@ -2,15 +2,15 @@
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">@color/textPrimary</item>
-        <item name="colorPrimaryDark">@color/statusBar</item>
-        <item name="colorAccent">@color/accent</item>
+        <item name="colorPrimaryDark">@color/bg</item>
+        <item name="colorAccent">@color/predict</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:textColorPrimary">@color/textPrimary</item>
         <item name="android:textColorSecondary">@color/textSecondary</item>
-        <item name="colorControlNormal">@color/toolbarIcon</item>
+        <item name="colorControlNormal">@color/textPrimary</item>
     </style>
     <style name="AppBarLayout">
-        <item name="android:background">@color/appBar</item>
+        <item name="android:background">@color/bg</item>
         <item name="android:elevation">0dp</item>
     </style>
     <style name="AppToolbar" parent="Widget.AppCompat.Toolbar">
@@ -24,22 +24,33 @@
     <style name="AppBarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textColor">@color/textPrimary</item>
         <item name="android:textSize">18sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
     <style name="Card">
         <item name="android:background">@drawable/card_bg</item>
-        <item name="android:elevation">0dp</item>
         <item name="android:layout_marginTop">12dp</item>
     </style>
     <style name="CardTitle">
-        <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/textPrimary</item>
     </style>
     <style name="Caption">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/textTertiary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/textSecondary</item>
+    </style>
+    <style name="BottomSheet" parent="Theme.AppCompat.DayNight.Dialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowAnimationStyle">@style/BottomSheetAnim</item>
+    </style>
+    <style name="BottomSheetAnim">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
     </style>
 </resources>

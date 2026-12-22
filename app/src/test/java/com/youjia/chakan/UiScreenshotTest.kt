@@ -16,7 +16,6 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.widget.ScrollView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
@@ -51,7 +50,7 @@ import android.net.NetworkInfo
 @Config(sdk = [35], qualifiers = "zh-rCN-w411dp-h914dp-420dpi")
 @Suppress("DEPRECATION")
 class UiScreenshotTest {
-    private val dir = (System.getProperty("screenshotDir") ?: "screenshots") + "/v1.5"
+    private val dir = (System.getProperty("screenshotDir") ?: "screenshots") + "/v1.6"
     private val ctx: Context get() = ApplicationProvider.getApplicationContext()
     @Before fun check() = assumeTrue(System.getProperty("screenshots") == "true")
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
@@ -67,12 +66,16 @@ class UiScreenshotTest {
         a.findViewById<View>(R.id.root).requestLayout(); idle()
     }
 
-    private fun shot(a: Activity, name: String, night: Boolean) {
+    private fun shot(a: Activity, name: String, night: Boolean, sheet: View? = null) {
         val root = a.window.decorView
         val bmp = Bitmap.createBitmap(root.width.coerceAtLeast(1), root.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         c.drawColor(if (night) Color.BLACK else Color.WHITE)
         root.draw(c)
+        if (sheet != null) {
+            c.drawColor(Color.argb(115, 0, 0, 0))
+            c.save(); c.translate(0f, (root.height - sheet.height).toFloat()); sheet.draw(c); c.restore()
+        }
         val dens = a.resources.displayMetrics.density
         val top = 36 * dens; val bottom = 24 * dens
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -95,7 +98,7 @@ class UiScreenshotTest {
             var done = false
             s.onActivity { a ->
                 done = !a.findViewById<SwipeRefreshLayout>(R.id.swipe).isRefreshing &&
-                    a.findViewById<TextView>(R.id.footer).text.startsWith("数据更新于")
+                    a.findViewById<TextView>(R.id.updated).text.endsWith("更新")
             }
             if (done) break
             Thread.sleep(300)
@@ -192,13 +195,6 @@ class UiScreenshotTest {
         ActivityScenario.launch(MainActivity::class.java).use { s ->
             idle(); Thread.sleep(800); idle()
             s.onActivity { a ->
-                a.findViewById<SwipeRefreshLayout>(R.id.swipe).isRefreshing = true
-                // trigger failed refresh path via menu is hard; just show banner manually if needed
-                val banner = a.findViewById<TextView>(R.id.banner)
-                if (banner.visibility != View.VISIBLE) {
-                    banner.text = "网络好像断了，请检查网络后再试\n当前显示的是缓存数据"
-                    banner.visibility = View.VISIBLE
-                }
                 fakeInsets(a); shot(a, "05-main-offline-banner", false)
             }
         }
@@ -208,10 +204,26 @@ class UiScreenshotTest {
         seedBeijing()
         ActivityScenario.launch(MainActivity::class.java).use { s ->
             waitMain(s)
+            s.onActivity { a -> fakeInsets(a); a.findViewById<View>(R.id.province).performClick() }
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            s.onActivity { shot(it, "06-province-picker", false, org.robolectric.shadows.ShadowDialog.getLatestDialog().window!!.decorView) }
+        }
+    }
+
+    @Test fun s08_chart_dragged() {
+        seedBeijing()
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            waitMain(s)
             s.onActivity { a ->
-                a.findViewById<Spinner>(R.id.spinner).performClick(); idle()
-                fakeInsets(a); shot(a, "06-province-picker", false)
+                fakeInsets(a)
+                val t = SystemClock.uptimeMillis(); val y = a.chart.height / 2f; val x = a.chart.width / 2f
+                fun send(action: Int, dx: Float, at: Long) = a.chart.dispatchTouchEvent(MotionEvent.obtain(t, t + at, action, x + dx, y, 0))
+                send(MotionEvent.ACTION_DOWN, 0f, 0)
+                for (i in 1..10) send(MotionEvent.ACTION_MOVE, i * 45f, i * 40L)
+                send(MotionEvent.ACTION_MOVE, 450f, 600); send(MotionEvent.ACTION_UP, 450f, 620)
             }
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            s.onActivity { shot(it, "08-main-chart-dragged", false) }
         }
     }
 

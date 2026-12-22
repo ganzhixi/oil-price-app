@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="40dp"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingTop="6dp" android:paddingBottom="6dp">
+    <TextView android:id="@+id/rDate" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="82dp" android:textSize="15sp" android:textColor="@color/textPrimary" />
+    <TextView android:id="@+id/rNational" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:layout_marginLeft="4dp" style="@style/Caption" />
+    <TextView android:id="@+id/rChange" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp" android:fontFamily="sans-serif-medium" android:textSize="15sp" />
+    <TextView android:id="@+id/rPrice" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="50dp" android:gravity="end" android:fontFamily="sans-serif-medium"
+        android:textSize="15sp" android:textColor="@color/textPrimary" />
+</LinearLayout>

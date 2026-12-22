@@ -44,6 +44,8 @@ data class OilInfo(
     val sources: List<String>,
     val fetchedAt: Long,
 ) {
+    fun price(g: Grade): Double? = when (g) { Grade.P89 -> p89; Grade.P92 -> p92; Grade.P95 -> p95; Grade.P98 -> p98; Grade.P0 -> p0 }
+
     fun toJson(): String {
         val o = JSONObject()
         o.put("province", province); o.putOpt("effectiveDate", effectiveDate)

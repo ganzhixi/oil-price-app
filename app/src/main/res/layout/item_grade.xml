@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+    android:minHeight="58dp" android:orientation="vertical" android:gravity="center"
+    android:paddingTop="7dp" android:paddingBottom="7dp" android:paddingLeft="4dp" android:paddingRight="4dp"
+    android:clickable="true" android:focusable="true">
+    <TextView android:id="@+id/gLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="13sp" android:maxLines="1" />
+    <androidx.appcompat.widget.AppCompatTextView android:id="@+id/gPrice" android:layout_width="match_parent"
+        android:layout_height="26dp" android:gravity="center" android:maxLines="1"
+        android:fontFamily="sans-serif-medium" android:textSize="18sp"
+        app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp" app:autoSizeMaxTextSize="18sp" />
+</LinearLayout>

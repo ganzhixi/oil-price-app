@@ -2,6 +2,7 @@ package com.youjia.chakan
 
 import com.youjia.chakan.data.Dates
 import com.youjia.chakan.data.Forecast
+import com.youjia.chakan.data.Grade
 import com.youjia.chakan.data.OilInfo
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -12,6 +13,7 @@ object Formatter {
     const val NA = "暂无"
     private const val GASOLINE_L_PER_TON = 1351.0  // 汽油约 0.74 kg/L
     private const val DIESEL_L_PER_TON = 1190.0    // 柴油约 0.84 kg/L
+    private const val TANK_LITERS = 50
 
     fun price(v: Double?): String = v?.let { String.format(Locale.US, "%.2f", it) } ?: NA
 
@@ -22,7 +24,7 @@ object Formatter {
         else -> "持平"
     }
 
-    private fun md(day: Long): String { val (_, m, d) = Dates.fromEpochDay(day); return "${m}月${d}日" }
+    fun md(day: Long): String { val (_, m, d) = Dates.fromEpochDay(day); return "${m}月${d}日" }
     private fun ymd(day: Long): String { val (y, m, d) = Dates.fromEpochDay(day); return "${y}年${m}月${d}日" }
 
     /** 执行日 2026-09-25 → “2026年9月24日24时（9月25日起执行）” */
@@ -75,32 +77,46 @@ object Formatter {
 
     fun fetchTime(ms: Long): String = SimpleDateFormat("M月d日 HH:mm", Locale.CHINA).apply { timeZone = Dates.CHINA }.format(Date(ms))
 
-    /** 首页大卡片：窗口日期（不含年份） */
-    fun heroWindow(info: OilInfo): String {
-        val w = Dates.parse(info.nextWindow) ?: return NA
-        return "${md(w)} 24时"
-    }
-
     fun countdown(info: OilInfo, today: Long): String? {
-        val w = Dates.parse(info.nextWindow) ?: return null
-        val left = w - today
-        val base = when { left == 0L -> "今晚调价"; left > 0 -> "还有 ${left} 天"; else -> return null }
-        return if (info.nextWindowEstimated) "$base · 推算" else base
+        val left = (Dates.parse(info.nextWindow) ?: return null) - today
+        return when { left == 0L -> "今晚"; left > 0 -> "还有 $left 天"; else -> null }
     }
 
-    /** 机构预测汇总：文字 + 方向（1 上调，-1 下调，0 搁浅），无预测返回 null。 */
-    fun heroForecast(info: OilInfo): Pair<String, Int>? {
-        val fs = info.forecasts
+    /** 机构预测汇总。dir：1 上调，-1 下调，0 搁浅；perTon、perLiter 带正负号，搁浅时为 0。 */
+    data class ForecastSummary(val dir: Int, val perTon: Int, val perLiter: Double, val forecasts: List<Forecast>)
+
+    /** 只汇总针对下一个窗口的预测；机构方向不一致时取多数一方的平均值。没有预测返回 null。 */
+    fun forecastSummary(info: OilInfo, grade: Grade): ForecastSummary? {
+        val window = Dates.parse(info.nextWindow)
+        val fs = info.forecasts.filter { f -> (f.stalled || f.perTon != null) && (Dates.parse(f.windowDate)?.let { it == window } ?: true) }
         if (fs.isEmpty()) return null
-        val moving = fs.filter { !it.stalled && it.perTon != null }
-        if (moving.isEmpty()) return "预计本轮搁浅（不调整）" to 0
-        val ups = moving.filter { it.perTon!! > 0 }; val downs = moving.filter { it.perTon!! < 0 }
+        val moving = fs.filter { !it.stalled && it.perTon != 0 }
+        if (moving.isEmpty()) return ForecastSummary(0, 0, 0.0, fs)
+        val (ups, downs) = moving.partition { it.perTon!! > 0 }
         val group = if (ups.size >= downs.size) ups else downs
-        val dir = if (group === ups) 1 else -1
-        val vals = group.map { Math.abs(it.perTon!!) }.sorted()
-        val ton = if (vals.first() == vals.last()) "${vals.first()}" else "${vals.first()}~${vals.last()}"
-        val perL = vals.average() / GASOLINE_L_PER_TON
-        return String.format(Locale.US, "%s %s 元/吨 · 92号约%s%.2f 元/升",
-            if (dir > 0) "预计上调" else "预计下调", ton, if (dir > 0) "+" else "-", perL) to dir
+        val avg = group.map { it.perTon!! }.average()
+        val perLiter = avg / (if (grade == Grade.P0) DIESEL_L_PER_TON else GASOLINE_L_PER_TON)
+        return ForecastSummary(if (avg > 0) 1 else -1, Math.round(avg).toInt(), perLiter, fs)
     }
+
+    fun forecastTitle(s: ForecastSummary): String = when {
+        s.dir > 0 -> String.format(Locale.US, "预计上调 %.2f 元/升", s.perLiter)
+        s.dir < 0 -> String.format(Locale.US, "预计下调 %.2f 元/升", -s.perLiter)
+        else -> "预计本轮不调价"
+    }
+
+    /** “92号约 8.02 → 7.83，加满 50 升约省 9.5 元” */
+    fun forecastEffect(s: ForecastSummary, grade: Grade, price: Double?): String? {
+        if (price == null) return null
+        if (s.dir == 0) return "${grade.key}号预计维持 ${price(price)}"
+        return String.format(Locale.US, "%s号约 %.2f → %.2f，加满 %d 升约%s %.1f 元", grade.key, price, price + s.perLiter,
+            TANK_LITERS, if (s.dir > 0) "多花" else "省", Math.abs(s.perLiter) * TANK_LITERS)
+    }
+
+    /** 禁止在这段文字中间换行。 */
+    fun unbroken(s: String): String = s.replace(' ', '\u00A0').toList().joinToString("\u2060")
+
+    fun perTon(v: Int): String = (if (v > 0) "+" else if (v < 0) "−" else "") + Math.abs(v)
+
+    fun agencyForecast(f: Forecast): String = f.agency + " " + if (f.stalled || f.perTon == null || f.perTon == 0) "搁浅" else "${perTon(f.perTon)} 元/吨"
 }

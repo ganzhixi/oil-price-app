@@ -77,7 +77,7 @@ abstract class InsetsBase {
         ctx.getSharedPreferences("youjia", Context.MODE_PRIVATE).edit().putString("province", "北京").commit()
         val s = ActivityScenario.launch(MainActivity::class.java)
         if (live()) waitFor(s) { a -> !a.findViewById<SwipeRefreshLayout>(R.id.swipe).isRefreshing &&
-            a.findViewById<TextView>(R.id.footer).text.startsWith("数据更新于") }
+            a.findViewById<TextView>(R.id.updated).text.endsWith("更新") }
         else idle()
         s.onActivity { fakeInsets(it) }; idle()
         return s
@@ -128,7 +128,7 @@ abstract class InsetsBase {
     }
 
     @Test fun layout_main_noOverlap() {
-        main().use { s -> s.onActivity { a -> assertLayout(a, R.id.heroSub) } }
+        main().use { s -> s.onActivity { a -> assertLayout(a, R.id.title) } }
     }
 
     @Test fun layout_trend_noOverlap() {
