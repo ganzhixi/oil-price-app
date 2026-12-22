@@ -41,20 +41,20 @@ class TrendChartView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet
     private val cSurface = c(R.color.surface)
 
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = cLine; strokeWidth = 2.0f * dp; style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
+        color = cLine; strokeWidth = 2.2f * dp; style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
     }
     private val dashLine = Paint(line).apply { color = cPredict; strokeWidth = 1.8f * dp; pathEffect = DashPathEffect(floatArrayOf(6f * dp, 5f * dp), 0f) }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val grid = Paint().apply { color = c(R.color.chartGrid); strokeWidth = 1f * dp }
-    private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c(R.color.chartAxis); textSize = 11f * sp }
+    private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c(R.color.chartAxis); textSize = 12f * sp }
     private val dotFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val dotStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1.8f * dp }
     private val guide = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = c(R.color.chartAxis); strokeWidth = 1f * dp; style = Paint.Style.STROKE
         pathEffect = DashPathEffect(floatArrayOf(4f * dp, 4f * dp), 0f)
     }
-    private val bubble = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c(R.color.bubbleBg) }
-    private val bubbleText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c(R.color.bubbleText); textSize = 12f * sp; isFakeBoldText = true }
+    private val bubble = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c(R.color.ink) }
+    private val bubbleText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c(R.color.onInk); textSize = 12f * sp; isFakeBoldText = true }
 
     private val padL get() = 42f * dp
     private val padR get() = 16f * dp

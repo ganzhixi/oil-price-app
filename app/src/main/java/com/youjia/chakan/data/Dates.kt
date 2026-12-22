@@ -114,6 +114,13 @@ object AdjustCalendar {
         return d
     }
 
+    /** 当前 10 个工作日周期已到第几个（1–10）；窗口已过或尚未进入该周期时返回 null。 */
+    fun cycleWorkday(windowDay: Long, today: Long): Int? {
+        if (today > windowDay) return null
+        val remaining = (today + 1..windowDay).count { isWorkday(it) }
+        return (10 - remaining).takeIf { it in 1..10 }
+    }
+
     /** 上一个窗口日：满足 addWorkdays(prev, 10) == windowDay。 */
     fun prevWindow(windowDay: Long): Long {
         var d = windowDay; var c = 0

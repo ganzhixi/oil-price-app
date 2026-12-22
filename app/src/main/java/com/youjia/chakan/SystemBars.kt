@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 
 /**
  * 统一的 edge-to-edge 处理（Android 5–15）。
- * v1.5：顶栏改为浅/深自适应（近白 / 真黑），状态栏图标用 SystemBarStyle.auto 跟随主题。
+ * 顶栏与页面同色，状态栏图标用 SystemBarStyle.auto 跟随浅色/深色主题。
  */
 object SystemBars {
     fun setup(activity: AppCompatActivity, scrollContent: View) {

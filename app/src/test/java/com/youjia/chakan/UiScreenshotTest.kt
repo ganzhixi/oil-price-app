@@ -16,7 +16,6 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.widget.ScrollView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
@@ -51,7 +50,7 @@ import android.net.NetworkInfo
 @Config(sdk = [35], qualifiers = "zh-rCN-w411dp-h914dp-420dpi")
 @Suppress("DEPRECATION")
 class UiScreenshotTest {
-    private val dir = (System.getProperty("screenshotDir") ?: "screenshots") + "/v1.5"
+    private val dir = (System.getProperty("screenshotDir") ?: "screenshots") + "/v1.6"
     private val ctx: Context get() = ApplicationProvider.getApplicationContext()
     @Before fun check() = assumeTrue(System.getProperty("screenshots") == "true")
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
@@ -95,7 +94,7 @@ class UiScreenshotTest {
             var done = false
             s.onActivity { a ->
                 done = !a.findViewById<SwipeRefreshLayout>(R.id.swipe).isRefreshing &&
-                    a.findViewById<TextView>(R.id.footer).text.startsWith("数据更新于")
+                    a.findViewById<TextView>(R.id.updated).text.endsWith("更新")
             }
             if (done) break
             Thread.sleep(300)
@@ -209,7 +208,7 @@ class UiScreenshotTest {
         ActivityScenario.launch(MainActivity::class.java).use { s ->
             waitMain(s)
             s.onActivity { a ->
-                a.findViewById<Spinner>(R.id.spinner).performClick(); idle()
+                a.findViewById<View>(R.id.province).performClick(); idle()
                 fakeInsets(a); shot(a, "06-province-picker", false)
             }
         }

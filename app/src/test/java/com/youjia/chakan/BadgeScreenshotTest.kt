@@ -78,7 +78,7 @@ class BadgeScreenshotTest {
             var done = false
             s.onActivity { a ->
                 done = !a.findViewById<SwipeRefreshLayout>(R.id.swipe).isRefreshing &&
-                    a.findViewById<TextView>(R.id.footer).text.startsWith("数据更新于")
+                    a.findViewById<TextView>(R.id.updated).text.endsWith("更新")
             }
             if (done) break
             Thread.sleep(300)
@@ -107,17 +107,9 @@ class BadgeScreenshotTest {
             waitMain(s)
             s.onActivity { a ->
                 fakeInsets(a)
-                // 从界面读角标文字
-                val rows = a.findViewById<android.widget.LinearLayout>(R.id.priceRows)
-                var foundPing = false
-                for (i in 0 until rows.childCount) {
-                    val ch = rows.getChildAt(i).findViewById<TextView>(R.id.change)
-                    if (ch.visibility == View.VISIBLE && ch.text == "持平") foundPing = true
-                }
-                assertTrue("首页应显示持平角标，而不是旧的 ↑0.xx", foundPing)
-                val note = a.findViewById<TextView>(R.id.stallNote)
-                assertEquals(View.VISIBLE, note.visibility)
-                assertTrue(note.text.contains("搁浅"))
+                val row = a.findViewById<android.widget.LinearLayout>(R.id.recentRows).getChildAt(0)
+                assertTrue(row.findViewById<TextView>(R.id.rNational).text.contains("搁浅"))
+                assertEquals("搁浅的窗口不应显示旧的涨跌", View.GONE, row.findViewById<View>(R.id.rChange).visibility)
                 shot(a, "01-main-beijing-stall-badges")
             }
         }

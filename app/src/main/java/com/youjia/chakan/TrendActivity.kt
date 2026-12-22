@@ -10,6 +10,8 @@ import android.os.Looper
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.TypefaceSpan
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
@@ -65,6 +67,7 @@ class TrendActivity : AppCompatActivity() {
     private lateinit var rangeBar: LinearLayout
     private lateinit var detail: LinearLayout
     private lateinit var detailKind: TextView
+    private lateinit var detailPrice: TextView
     private lateinit var footer: TextView
 
     private fun col(id: Int) = ContextCompat.getColor(this, id)
@@ -81,7 +84,7 @@ class TrendActivity : AppCompatActivity() {
 
         banner = findViewById(R.id.banner); content = findViewById(R.id.content); empty = findViewById(R.id.empty)
         chart = findViewById(R.id.chart); counts = findViewById(R.id.counts); rangeBar = findViewById(R.id.rangeBar)
-        detail = findViewById(R.id.detail); detailKind = findViewById(R.id.detailKind); footer = findViewById(R.id.footer)
+        detail = findViewById(R.id.detail); detailKind = findViewById(R.id.detailKind); detailPrice = findViewById(R.id.detailPrice); footer = findViewById(R.id.footer)
         chart.onSelect = { showDetail(it) }
 
         if (grade == Grade.P98) {
@@ -186,7 +189,7 @@ class TrendActivity : AppCompatActivity() {
             val tv = rangeBar.getChildAt(i) as TextView
             val on = tv.tag == r
             tv.background = ContextCompat.getDrawable(this, if (on) R.drawable.chip_on else R.drawable.chip_off)
-            tv.setTextColor(col(if (on) R.color.onChipOn else R.color.textSecondary))
+            tv.setTextColor(col(if (on) R.color.onInk else R.color.textSecondary))
             tv.setTypeface(null, if (on) Typeface.BOLD else Typeface.NORMAL)
         }
         val today = Dates.todayChina()
@@ -198,7 +201,7 @@ class TrendActivity : AppCompatActivity() {
             tile(R.id.tileMin, "区间最低", s.min.price, TrendText.ymd(s.min.day).replace("年", ".").replace("月", ".").removeSuffix("日"))
             val sb = SpannableStringBuilder()
             fun part(dot: String, text: String, c: Int) {
-                if (sb.isNotEmpty()) sb.append("    ")
+                if (sb.isNotEmpty()) sb.append("   ")
                 val st = sb.length; sb.append(dot); sb.setSpan(ForegroundColorSpan(c), st, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 sb.append(" ").append(text)
             }
@@ -206,6 +209,7 @@ class TrendActivity : AppCompatActivity() {
             part("●", "下调 ${s.downs}", col(R.color.down))
             part("○", "搁浅 ${s.stalls}", col(R.color.stall))
             if (s.flats > 0) part("●", "持平 ${s.flats}", col(R.color.chartLine))
+            if (predictedPoint != null) part("○", "预计", col(R.color.predict))
             counts.text = sb
         }
         chart.setData(shown)
@@ -232,6 +236,15 @@ class TrendActivity : AppCompatActivity() {
     private fun colored(text: String, c: Int): CharSequence =
         SpannableStringBuilder(text).apply { setSpan(ForegroundColorSpan(c), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
 
+    private fun bigPrice(p: TrendPoint): CharSequence {
+        val sb = SpannableStringBuilder(if (p.kind == PointKind.PREDICTED) "约 " else "")
+        val start = sb.length
+        sb.append(TrendText.f2(p.price))
+        for (span in listOf(RelativeSizeSpan(2.6f), TypefaceSpan("sans-serif-condensed-medium"), ForegroundColorSpan(col(R.color.textPrimary))))
+            sb.setSpan(span, start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        return sb.append(" 元/升")
+    }
+
     fun selectIndex(i: Int) { chart.setData(shown, i) }
 
     private fun showDetail(i: Int) {
@@ -242,22 +255,21 @@ class TrendActivity : AppCompatActivity() {
         val (bg, fg) = when (p.kind) {
             PointKind.UP -> R.drawable.chip_up to R.color.up
             PointKind.DOWN -> R.drawable.chip_down to R.color.down
-            PointKind.PREDICTED -> R.drawable.chip_predict to R.color.onForecastChip
+            PointKind.PREDICTED -> R.drawable.chip_predict to R.color.predict
             else -> R.drawable.chip_stall to R.color.stall
         }
         detailKind.setBackgroundResource(bg); detailKind.setTextColor(col(fg))
 
+        detailPrice.text = bigPrice(p)
         if (p.kind == PointKind.PREDICTED) {
             row("调价窗口", "${TrendText.windowDate(p)}（${TrendText.countdown(p, today)}）")
             row("机构预测", predictedNote ?: Formatter.NA)
             val (ct, dir) = TrendText.change(p)
-            row("预计价格", "约 ${TrendText.price(p)}")
             row("预计变化", if (dir == 0) "持平" else colored(ct, col(if (dir > 0) R.color.up else R.color.down)))
             row("说明", "按机构预测的元/吨幅度折算，仅供参考，以国家发改委公告为准")
             return
         }
         row("调价日期", TrendText.adjustDate(p))
-        row("该周期价格", TrendText.price(p))
         val (ct, dir) = TrendText.change(p)
         row("较上次", if (dir == 0) ct else colored(ct, col(if (dir > 0) R.color.up else R.color.down)))
         row(if (p.kind == PointKind.STALLED) "本次窗口" else "全国调价幅度", TrendText.national(p))

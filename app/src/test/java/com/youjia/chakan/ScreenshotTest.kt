@@ -17,7 +17,6 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.widget.ScrollView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -63,7 +62,7 @@ class ScreenshotTest {
             idle()
             var done = false
             s.onActivity { a -> done = !a.findViewById<SwipeRefreshLayout>(R.id.swipe).isRefreshing &&
-                a.findViewById<TextView>(R.id.footer).text.startsWith("数据更新于") }
+                a.findViewById<TextView>(R.id.updated).text.endsWith("更新") }
             if (done) break
             Thread.sleep(250)
         }
@@ -183,7 +182,7 @@ class ScreenshotTest {
         prefs().edit().putString("province", "北京").commit()
         ActivityScenario.launch(MainActivity::class.java).use { s ->
             waitMain(s)
-            s.onActivity { a -> a.findViewById<Spinner>(R.id.spinner).performClick() }
+            s.onActivity { a -> a.findViewById<View>(R.id.province).performClick() }
             idle()
             captureScreenRoboImage("$dir/07-province-picker.png")
         }
