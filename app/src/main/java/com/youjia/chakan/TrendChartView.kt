@@ -151,7 +151,7 @@ class TrendChartView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet
         val p = pts[i]; val col = kindColor(p.kind)
         val hollow = p.kind == PointKind.STALLED || p.kind == PointKind.PREDICTED || p.estimated
         dotFill.color = cSurface
-        cv.drawCircle(xs[i], ys[i], r + 1.5f * dp, dotFill)
+        cv.drawCircle(xs[i], ys[i], r + 1.2f * dp, dotFill)
         if (hollow) {
             dotStroke.color = col
             dotStroke.pathEffect = if (p.kind == PointKind.PREDICTED) DashPathEffect(floatArrayOf(2.5f * dp, 2f * dp), 0f) else null
@@ -192,7 +192,7 @@ class TrendChartView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet
         if (!predictPath.isEmpty) cv.drawPath(predictPath, dashLine)
         // 点：密集时隐藏（预计点始终显示）
         if (pts.size <= 80) {
-            val r = if (pts.size <= 40) 3.6f * dp else 2.6f * dp
+            val r = if (pts.size <= 40) 3.4f * dp else 2.6f * dp
             for (i in pts.indices) drawMarker(cv, i, r)
         } else if (pts.size > realCount) drawMarker(cv, pts.size - 1, 4.5f * dp)
         if (pts.size in (realCount + 1)..80) drawMarker(cv, pts.size - 1, 4.5f * dp)

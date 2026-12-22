@@ -291,7 +291,7 @@ class MainActivity : AppCompatActivity() {
             setTextColor(col(when (shown?.dir) { 1 -> R.color.up; -1 -> R.color.down; else -> R.color.textPrimary }))
         }
         text(R.id.forecastEffect).show(if (passed) "刷新后显示下一次调价时间和预测。" else shown?.let { Formatter.forecastEffect(it, grade, value) })
-        text(R.id.forecastAgencies).show(shown?.forecasts?.joinToString("      ") { Formatter.agencyForecast(it) })
+        text(R.id.forecastAgencies).show(shown?.forecasts?.joinToString("      ") { Formatter.unbroken(Formatter.agencyForecast(it)) })
     }
 
     private class Recent(val windowDay: Long, val national: String, val change: Double?, val price: Double?)
@@ -331,5 +331,5 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun nationalText(perTon: Int?): String =
-        if (perTon == null) "" else "${if (grade == Grade.P0) "柴油" else "汽油"} ${Formatter.perTon(perTon)} 元/吨"
+        if (perTon == null) "" else "${if (grade == Grade.P0) "柴油" else "汽油"} ${Formatter.unbroken("${Formatter.perTon(perTon)} 元/吨")}"
 }

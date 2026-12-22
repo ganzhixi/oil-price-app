@@ -113,6 +113,9 @@ object Formatter {
             TANK_LITERS, if (s.dir > 0) "多花" else "省", Math.abs(s.perLiter) * TANK_LITERS)
     }
 
+    /** 禁止在这段文字中间换行。 */
+    fun unbroken(s: String): String = s.replace(' ', '\u00A0').toList().joinToString("\u2060")
+
     fun perTon(v: Int): String = (if (v > 0) "+" else if (v < 0) "−" else "") + Math.abs(v)
 
     fun agencyForecast(f: Forecast): String = f.agency + " " + if (f.stalled || f.perTon == null || f.perTon == 0) "搁浅" else "${perTon(f.perTon)} 元/吨"

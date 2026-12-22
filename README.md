@@ -1,6 +1,6 @@
 # 油价查看 (com.youjia.chakan)
 
-Native Kotlin Android app, minSdk 21 / targetSdk 35. versionCode 6 / versionName 1.5.
+Native Kotlin Android app, minSdk 21 / targetSdk 35. versionCode 7 / versionName 1.6.
 
 ## 安装包
 
@@ -57,3 +57,13 @@ Next version: bump versionCode/versionName in app/build.gradle.kts; KEEP keystor
 - 状态栏/手势条 insets（v1.3）与底部留白保留；图标微调为炭灰底 + 白水滴 + 琥珀走势线。
 - 数据逻辑未改（窗口合成、持平角标、数据源同 v1.4）。
 - 截图：screenshots/v1.5/
+
+## v1.6（versionCode 7）
+
+- 首页重做：常用油号的价格放到最大，下方五个油号可切换并记住选择；去掉重复的「持平」角标和「调价信息」，改为最近四次调价记录。
+- 首页走势图（HomeChartView）：默认把今天放在正中，左右拖动查看历史或预计价格，松手吸附到最近的调价点；离开界面（onStop）、切换省份或油号后回到今天。点按打开走势页。
+- 下次调价卡片：按涨（红）/跌（绿）/搁浅（灰）着色，显示 10 个工作日进度、每升涨跌和加满 50 升的差额；只采用针对下一个窗口的机构预测。
+- 省份选择改为按地区分组的底部弹层。
+- 走势页保留原有结构，统一配色与字阶，次要文字对比度提高到 4.5:1 以上。
+- 交互测试：HomeScreenTest；截图：screenshots/v1.6/
+- 安装包需用离线保存的签名密钥打包后放入 dist/，目前 dist/ 中最新为 v1.5。

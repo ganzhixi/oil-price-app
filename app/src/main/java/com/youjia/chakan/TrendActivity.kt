@@ -196,14 +196,14 @@ class TrendActivity : AppCompatActivity() {
         val real = Trend.range(allSeries, r.years, today)
         shown = real + listOfNotNull(predictedPoint)
         Trend.stats(real)?.let { s ->
-            tile(R.id.tileNow, "当前", s.current.price, "${TrendText.md(s.current.day)}起")
+            tile(R.id.tileNow, "当前", s.current.price, Dates.fromEpochDay(s.current.day).let { "${it.second}.${it.third} 起" })
             tile(R.id.tileMax, "区间最高", s.max.price, TrendText.ymd(s.max.day).replace("年", ".").replace("月", ".").removeSuffix("日"))
             tile(R.id.tileMin, "区间最低", s.min.price, TrendText.ymd(s.min.day).replace("年", ".").replace("月", ".").removeSuffix("日"))
             val sb = SpannableStringBuilder()
             fun part(dot: String, text: String, c: Int) {
                 if (sb.isNotEmpty()) sb.append("   ")
                 val st = sb.length; sb.append(dot); sb.setSpan(ForegroundColorSpan(c), st, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                sb.append(" ").append(text)
+                sb.append(Formatter.unbroken("\u00A0$text"))
             }
             part("●", "上调 ${s.ups}", col(R.color.up))
             part("●", "下调 ${s.downs}", col(R.color.down))
